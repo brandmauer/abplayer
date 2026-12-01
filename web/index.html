@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113219278', 'ym');
+
+    ym(113219278, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- Yandex.Metrika counter -->
+<noscript><div><img src="https://mc.yandex.ru/watch/113219278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABPlayer — плеер для тех, кто слушает аудиокниги, радио и музыку</title>
+<meta name="description" content="ABPlayer — уникальный плеер аудиокниг для Android: таймер сна, микрозакладки с увеличением и повтором фрагмента, энергосбережение и многое другое.">
+<link rel="canonical" href="https://brandmauer.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABPlayer">
+<meta property="og:url" content="https://brandmauer.github.io/">
+<meta property="og:title" content="ABPlayer — плеер для тех, кто слушает аудиокниги, радио и музыку">
+<meta property="og:description" content="ABPlayer — уникальный плеер аудиокниг для Android: таймер сна, микрозакладки с увеличением и повтором фрагмента, энергосбережение и многое другое.">
+<meta property="og:image" content="https://brandmauer.github.io/img/og-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Иконка ABPlayer">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ABPlayer — плеер для тех, кто слушает аудиокниги, радио и музыку">
+<meta name="twitter:description" content="ABPlayer — уникальный плеер аудиокниг для Android: таймер сна, микрозакладки с увеличением и повтором фрагмента, энергосбережение и многое другое.">
+<meta name="twitter:image" content="https://brandmauer.github.io/img/og-icon.png">
+<meta name="theme-color" content="#07080e">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="site.css" rel="stylesheet">
+<style>
+:root{--bg:#07080e;--bg2:#0d0f1a;--ink:#f3efe6;--dim:#9aa0ba;--gold:#d8b877;--gold2:#f0dcae;--ind:#6674f4;--ind2:#8b96ff;--s1:#151725;--s2:#1b1e30;--s3:#22253a;--ln:rgba(243,239,230,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07080e}}
+:root[data-theme=dark]{--bg:#07080e}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--ind),var(--gold));z-index:50}
+#glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,184,119,.13),transparent);pointer-events:none;z-index:1;left:-999px;top:0}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 5vw 20px;z-index:40;background:linear-gradient(var(--bg),transparent)}
+nav b{white-space:nowrap;font:600 26px 'Cormorant Garamond',serif;letter-spacing:.02em}
+.btn{display:inline-block;padding:14px 30px;border-radius:99px;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#1a1408;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 40px rgba(216,184,119,.25);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(216,184,119,.4)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ln);box-shadow:none;padding:10px 22px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{position:relative}
+.wrap{max-width:1180px;margin:auto;padding:0 5vw}
+/* hero */
+.hero{min-height:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:110px 5vw 30px;max-width:1300px;margin:auto;overflow:visible}
+.hero h1{font-size:clamp(50px,7.4vw,112px)}
+.hero h1 i{display:block;color:var(--gold2)}
+.hero p.l{max-width:30em;margin:22px 0 28px;color:var(--dim);font-size:19px}
+.hero .in{opacity:0;transform:translateY(30px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in:nth-child(2){animation-delay:.2s}.hero .in:nth-child(3){animation-delay:.4s}.hero .ph{animation:up 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.stage{position:relative;display:grid;place-items:center;height:700px}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.chip{position:absolute;padding:11px 18px;border-radius:16px;background:rgba(21,23,37,.72);backdrop-filter:blur(14px);border:1px solid var(--ln);font-weight:600;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
+.chip b{color:var(--gold2);font-weight:800}
+/* phone */
+.phone{position:relative;width:300px;border-radius:44px;padding:9px;background:linear-gradient(150deg,#3a3d52,#0e0f18 40%,#2c2f44);box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 1px #4a4e68 inset,0 0 90px rgba(102,116,244,.22);flex:none}
+.scr{position:relative;width:100%;aspect-ratio:1080/2340;border-radius:36px;overflow:hidden;background:#0a0b12;color:#f2f3f8;font-size:11px;line-height:1.35}
+.scr:before{content:"";position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:12px;background:#000;z-index:9}
+/* manifesto */
+.man{padding:9vh 5vw;max-width:1100px;margin:auto}
+.man p{font:500 clamp(34px,5.4vw,76px)/1.08 'Cormorant Garamond',serif}
+.man span{opacity:.16;transition:opacity .4s,color .4s}.man span.l{opacity:1}.man span.g.l{color:var(--gold2)}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:1180px;margin:auto;padding:0 5vw}
+.pin{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step h2{font-size:clamp(40px,5vw,70px);margin-bottom:22px}
+.step p{color:var(--dim);max-width:30em;margin-bottom:14px}
+.step ul{list-style:none;padding:0;margin-top:10px;max-width:32em}
+.step li{padding:13px 0;border-top:1px solid var(--ln);font-size:15.5px}.step li b{color:var(--gold2);font-weight:600}
+.pin .phone{transition:transform .3s}
+/* AB */
+.abx{padding:8vh 5vw;background:linear-gradient(var(--bg),var(--bg2),var(--bg));text-align:center}
+.abx h2{font-size:clamp(40px,6vw,88px);max-width:14em;margin:0 auto 20px}
+.abx p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
+.wf{display:flex;align-items:center;gap:3px;height:190px;max-width:1080px;margin:auto;position:relative}
+.wf i{flex:1;border-radius:3px;background:rgba(243,239,230,.16);transition:background .3s}.wf i.in{background:linear-gradient(var(--gold2),var(--gold))}
+.wf .ph2{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff;box-shadow:0 0 18px 3px rgba(240,220,174,.8)}
+.wf .mk{position:absolute;top:-38px;font:600 24px 'Cormorant Garamond',serif;color:var(--gold2)}
+.wf .mk:after{content:"";position:absolute;left:50%;top:30px;height:230px;border-left:1px dashed rgba(216,184,119,.5)}
+.cnt{margin-top:40px;font:500 22px 'Cormorant Garamond',serif;color:var(--dim)}.cnt b{color:var(--gold2);font-size:34px;font-weight:600}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:1180px;margin:auto;padding:5vh 5vw;gap:24px}
+.facts div{border-left:1px solid var(--ln);padding-left:22px}
+.facts b{display:block;font:500 clamp(52px,6vw,92px)/1 'Cormorant Garamond',serif;color:var(--gold2)}
+.facts span{color:var(--dim);font-size:14.5px}
+.more{max-width:1180px;margin:auto;padding:3vh 5vw 6vh;display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+.more h2{grid-column:1/-1;font-size:clamp(40px,5.4vw,78px);margin-bottom:3vh}
+.more div{padding:18px 0;border-top:1px solid var(--ln)}.more h3{font-size:30px;margin-bottom:8px}.more p{color:var(--dim);font-size:15.5px}
+.cta{text-align:center;padding:8vh 5vw 5vh;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(46px,8vw,120px);max-width:11em;margin:0 auto 24px}.cta p{color:var(--dim);margin-bottom:40px}
+footer{padding:30px 5vw 40px;color:#666c88;font-size:13px;text-align:center;border-top:1px solid var(--ln)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:110px;text-align:center}.hero p.l{margin-inline:auto}.stage{height:560px}.hero .phone{scale:.86}.hero{padding-top:92px}.chip{display:none}
+.story{grid-template-columns:1fr;gap:0}.pin{height:46vh;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);place-items:start center;padding-top:64px}.pin .phone{transform:scale(.48);transform-origin:top center}
+.step{min-height:50vh;justify-content:flex-start;padding-top:3vh}.facts{gap:16px}.abx{padding:6vh 5vw}.man{padding:6vh 5vw}.cta{padding:6vh 5vw 4vh}
+.facts{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero .in,.hero .ph{opacity:1;transform:none}}
+/* --- v2 --- */
+.nr{display:flex;align-items:center;gap:10px}
+.nr .btn.o{display:inline-flex;align-items:center;white-space:nowrap}
+.sb{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(21,23,37,.5);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,background .3s}
+.sb:hover{border-color:var(--gold);background:rgba(216,184,119,.12)}
+.sb svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sb .x{display:none}.sb.mut .w{display:none}.sb.mut .x{display:block}.sb.mut{color:var(--dim)}
+.hb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.scr img.on{opacity:1}
+.hl{position:absolute;inset:9px;z-index:10;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.hl.on{opacity:1;visibility:visible}
+.hs{position:absolute;pointer-events:auto;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:transparent;cursor:help;outline:0}
+.hs:before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(240,220,174,.30) 0,rgba(240,220,174,.20) 50%,rgba(240,220,174,.08) 78%,rgba(240,220,174,0) 100%);opacity:0;transform:scale(.55);will-change:transform,opacity}
+.hs:hover:before,.hs:focus-visible:before,.hs.pu:before{animation:pl 2.8s cubic-bezier(.25,.6,.3,1) both}
+@keyframes pl{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+#tip{position:fixed;z-index:60;max-width:240px;padding:11px 14px;border-radius:14px;background:rgba(21,23,37,.94);backdrop-filter:blur(14px);border:1px solid var(--ln);box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:13px;line-height:1.45;color:var(--dim);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;left:0;top:0}
+#tip.on{opacity:1;transform:none}#tip b{display:block;color:var(--gold2);font-size:14px;margin-bottom:2px}
+.gal{padding:5vh 0 2vh;text-align:center}.gal h2{font-size:clamp(38px,5vw,66px);margin-bottom:10px}.gal p.l{color:var(--dim);margin:0 auto 12px;max-width:36em;padding:0 5vw}
+.gs{display:flex;justify-content:safe center;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding:20px 5vw 26px;scrollbar-width:thin}
+.gs figure{flex:none;scroll-snap-align:center;width:240px}.gs .phone{width:240px;border-radius:38px;padding:8px}.gs .scr{border-radius:31px}.gs .hl{inset:8px}.gs figcaption{margin-top:14px;color:var(--dim);font-size:14px}
+.cta .soon{max-width:36em;margin:0 auto 30px}.cta .soon b{color:var(--gold2)}.cta .meta{margin:26px 0 0;font-size:14px}
+.btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:9px}
+.btn.gp{opacity:.6;cursor:default}.btn.gp em{font:800 11px Manrope;font-style:normal;margin-left:10px;padding:3px 8px;border-radius:99px;background:rgba(216,184,119,.22);color:var(--gold2)}
+.sup,.ct{max-width:1180px;margin:auto;padding:6vh 5vw 3vh;text-align:center}
+.sup h2,.ct h2{font-size:clamp(40px,5.4vw,78px);margin-bottom:14px}.sup p.l,.ct p.l{color:var(--dim);max-width:38em;margin:0 auto 34px}
+.ways,.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.way,.cc{border:1px solid var(--ln);border-radius:22px;background:var(--s1);padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.way h3{font-size:30px}.way p{color:var(--dim);font-size:15.5px;flex:1}
+.qrb{background:#fff;padding:14px;border-radius:18px}.qrb img{display:block;width:222px;max-width:100%;height:auto;image-rendering:pixelated}
+.cc{text-decoration:none;gap:8px;transition:border-color .3s,transform .3s}.cc:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cc svg{width:28px;fill:none;stroke:var(--gold2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cc span{color:var(--dim);font-size:14px}.cc b{font-size:17px;word-break:break-all}
+footer a{color:var(--dim)}
+#dlcount{font-weight:400}
+.x2{margin-left:.3em}html{scroll-padding-top:76px}
+@media(max-width:860px){.ways,.cg{grid-template-columns:1fr}.hb{justify-content:center}.pin .hs{width:40px;height:40px;margin:-20px 0 0 -20px}.gs{gap:20px}.sup,.ct{padding:4vh 5vw 2vh}}
+@media(max-width:860px){.hero{overflow-x:clip}.cta{overflow-x:clip}}
+@media(max-width:700px){.x2{display:none}}
+@media(max-width:480px){nav{padding-left:4vw;padding-right:4vw}nav b{font-size:21px}.nr{gap:7px}.nr .btn.o{height:38px;padding:0 13px;font-size:13px}.sb{width:38px;height:38px}}
+@media(max-width:370px){nav b{display:none}}
+@media(prefers-reduced-motion:reduce){.hs:before{animation:none!important}}
+
+
+/* equal buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.hb .btn,.hb .btn.o{box-sizing:border-box;height:54px;width:330px;padding:0 16px;font-size:15px}
+.nr .btn,.nr .btn.o{box-sizing:border-box;height:42px;width:auto;padding:0 22px;font-size:14px}
+@media(max-width:480px){.hb{flex-direction:column;width:100%}.hb .btn,.hb .btn.o{width:100%;max-width:330px}.nr .btn,.nr .btn.o{height:38px;width:auto;min-width:0;padding:0 14px;font-size:13px}}
+@media(min-width:861px){.hero .hb .btn,.hero .hb .btn.o{width:262px}}
+.way .btn,.way .btn.o{box-sizing:border-box;height:54px;padding:0 24px;font-size:15px}
+</style></head><body>
+<div id="bar"></div><div id="glow"></div><div id="tip" role="tooltip"></div>
+<nav><b>ABPlayer</b><div class="nr">
+<button id="snd" class="sb" type="button" aria-label="Выключить музыку" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<a class="btn o" href="#support">Поддержать<span class="x2"> разработчика</span></a><a class="btn" href="#dl">Скачать</a></div></nav>
+
+<header class="hero">
+<div>
+<h1 class="in">Слушайте книги<i>так, как их читают.</i></h1>
+<p class="l in">ABPlayer — плеер для Android, который помнит, где вы остановились, засыпает вместе с вами и возвращает любимый абзац одним касанием.</p>
+<div class="in hb"><a class="btn" href="#dl">Скачать для Android</a><a class="btn o" href="#support"> Поддержать разработчика</a></div>
+</div>
+<div class="stage">
+<div class="orb" data-p="-.12" style="width:380px;height:380px;background:#6674f4;opacity:.42;left:2%;top:8%"></div>
+<div class="orb" data-p=".1" style="width:280px;height:280px;background:#d8b877;opacity:.22;right:0;bottom:6%"></div>
+<div class="chip" data-p="-.2" style="left:-4%;top:22%"><b>A</b> 10:02:06 &nbsp;→&nbsp; <b>B</b> 12:23:00</div>
+<div class="chip" data-p=".16" style="right:-2%;top:58%">Сон через <b>29:41</b></div>
+<div class="phone ph" id="hp" data-p="-.06"></div>
+</div></header>
+
+<div class="man" id="man"><p>Аудиокнига — это не плейлист. Это <b style="font-weight:inherit">сотни часов</b>, в которых нельзя потерять место, уснуть на самом интересном и пропустить главное.</p></div>
+
+<div class="story" id="story">
+<div class="pin"><div class="phone" id="sp"></div></div>
+<div>
+<div class="step on" data-s="a"><h2>Сон, который знает, когда остановиться</h2>
+<p>Таймер сна — на главном экране, а не в глубине меню. Один тап запускает его, следующий — добавляет время к остатку, без сброса отсчёта.</p>
+<ul><li><b>До конца трека или плейлиста</b> — книга остановится на границе главы, даже если включён повтор.</li>
+<li><b>15, 30, 60 минут</b> или любое время до 1440 минут.</li>
+<li><b>Долгое нажатие</b> открывает настройки, иконка слева мгновенно выключает таймер, а шаг добавления настраивается от 5 до 60 минут.</li>
+<li>Плеер ставит паузу и сохраняет позицию: утром вы продолжите с того же слова.</li></ul></div>
+<div class="step" data-s="b"><h2>Любой фрагмент — на повтор</h2>
+<p>Отмечайте начало и конец отрывка прямо с главного экрана. Для длинных треков точку A плеер ставит сам — там, где вы нажали «Play».</p>
+<ul><li><b>Услышали важное?</b> Нажмите B — фрагмент от начала прослушивания готов, и под кнопками появляется ползунок.</li>
+<li><b>«Увеличить A ↔ B»</b> растягивает ползунок на выбранный отрезок: точная перемотка внутри абзаца.</li>
+<li><b>«Зациклить»</b> возвращает к A с точностью около 60 мс.</li>
+<li>Если точки пересекаются, устаревшая сбрасывается сама.</li></ul></div>
+<div class="step" data-s="c"><h2>Голос диктора — по вашему вкусу</h2>
+<p>Десятиполосный эквалайзер, скорость и тон, предусиление и баланс. Всё, что делает речь разборчивой в метро и мягкой ночью.</p>
+<ul><li><b>Эквалайзер 31 Гц — 16 кГц</b> с пресетами «Плоский», «Бас», «Рок» и вашими собственными.</li>
+<li><b>Скорость в полутонах</b> от −12 до +12 и отдельная настройка тона.</li>
+<li><b>Точная громкость</b> с шагом 1 % — когда системных делений слишком мало.</li></ul></div>
+<div class="step" data-s="d"><h2>Всю ночь — без оглядки на заряд</h2>
+<p>Раздел «Энергосбережение» в настройках: выберите профиль сами или доверьте выбор плееру. Книга дослушается до утра, даже если телефон почти сел.</p>
+<ul><li><b>Пять профилей</b> — от «Максимального энергосбережения» до «Качества», плюс ручной режим.</li>
+<li><b>По заряду батареи</b> — плеер сам включит «Энергосбережение», когда заряд опустится ниже порога.</li>
+<li><b>По системному режиму</b> — профиль включается вместе с экономией заряда в Android.</li></ul></div>
+</div></div>
+
+<section class="gal"><h2>Скриншоты интерфейса</h2><p class="l">Наведите курсор на экран — расскажем, что это за страница приложения, а на точку — что за ней скрывается. На телефоне просто коснитесь.</p><div class="gs" id="gs"></div></section>
+
+<section class="abx"><h2>Верните любимый абзац за одно касание</h2>
+<p class="l">Так выглядит A ↔ B: плеер держит воспроизведение между двумя отметками и возвращается к началу, пока вы слушаете.</p>
+<div class="wf" id="wf"><span class="mk" id="mA">A</span><span class="mk" id="mB">B</span><span class="ph2" id="ph2"></span></div>
+<div class="cnt">Повторов: <b id="n">0</b></div></section>
+
+<section class="facts">
+<div><b data-n="10">0</b><span>полос эквалайзера</span></div>
+<div><b data-n="1440">0</b><span>минут — предел таймера сна</span></div>
+<div><b data-n="300">0</b><span>секунд — максимальный шаг перемотки</span></div>
+<div><b data-n="11">0</b><span>аудиоформатов, включая FLAC и Opus</span></div></section>
+
+<section class="more"><h2>И всё, что ждёшь от хорошего плеера</h2>
+<div><h3>Память о месте</h3><p>Позиция запоминается для каждого трека отдельно. Закладка ставится нажатием, повторное нажатие переносит к ней.</p></div>
+<div><h3>Библиотека без хаоса</h3><p>Импорт папок с вложенностью, обложки из тегов, группировка по папкам, сортировка, поиск, плейлисты и избранное.</p></div>
+<div><h3>Открывается отовсюду</h3><p>«Открыть в…» из файлового менеджера и «Поделиться» отправляют файл в плейлист Default. Управление доступно из уведомления.</p></div>
+<div><h3>Радио и потоки</h3><p>Ссылки, m3u, m3u8 и HLS. Название композиции из эфира бежит строкой под именем станции.</p></div>
+<div><h3>Ваш цвет, ваш язык</h3><p>Тёмная, светлая или системная тема, любой акцентный цвет, русский и английский интерфейс.</p></div>
+<div><h3>Настройки переезжают</h3><p>Экспорт и импорт настроек одним действием, чтобы новый телефон звучал как старый.</p></div></section>
+
+<section class="cta" id="dl"><div class="orb" data-p="-.1" style="width:520px;height:520px;background:#6674f4;opacity:.3;left:50%;top:10%;margin-left:-260px"></div>
+<h2 style="position:relative">Следующая книга уже ждёт</h2>
+<p class="soon" style="position:relative"><b>Скоро в Google Play.</b> Мы готовим публикацию ABPlayer в магазине — как только она пройдёт проверку, кнопка станет активной. А пока приложение можно скачать файлом прямо с сайта. Если вас смущают предупреждения Google Play защиты- перед установкой проверьте файл на <a href="https://www.virustotal.com/" >Virustotal.com</a> </p>
+<div class="hb" style="position:relative;justify-content:center">
+<a class="btn o gp" href="#dl" aria-disabled="true" title="Скоро в Google Play"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z" fill="currentColor"/></svg>Скачать из Play Store</a>
+<a class="btn" id="apk" href="https://github.com/brandmauer/brandmauer.github.io/releases/latest/download/abplayer.apk" download>Скачать с сайта</a>
+<a class="btn o" href="#support">Поддержать разработчика</a></div>
+<p class="meta" style="position:relative">Android 7.1 и новее · версия 1.0.20 · интернет нужен только для радио</p></section>
+
+<section class="sup" id="support"><h2>Поддержать разработчика</h2>
+<p class="l">ABPlayer делает человек, который любит аудиокниги. Если плеер вам понравится, то поддержать разработчика  можно переводом — любым из способов ниже. Как минимум- вы должны рассказать о нем людям, которые тоже любят музыку и аудиокниги.</p>
+<div class="ways">
+
+<div class="way"><h3>Т-банк QR</h3><p>Откройте сканер в приложении своего банка и наведите камеру на код. Или по <a  href="https://www.tbank-online.com/rm/r_lpTCegzrCf.vRDcAgTMMk/mOAgI9890"> ссылке.</a></p>
+<div class="qrb"><img src="img/qr.png" width="111" height="111" alt="QR-код для перевода"></div></div>
+
+<div class="way"><h3>Сбербанк СБП</h3><p>Перевод по СБП. Откройте сканер в приложении своего банка и наведите камеру на код.</p>
+<div class="qrb"><img src="img/qr_sber.png" width="111" height="111" alt="QR-код для перевода"></div></div>
+
+<div class="way"><h3>Другой способ</h3><p>По номеру карты 2200701053037450 из любого банка. Удобнее иначе? Напишите в поддержку.</p>
+<a class="btn o" href="https://t.me/abplayerbot" target="_blank" rel="noopener">Написать в Telegram</a></div></div></section>
+
+<section class="ct" id="contacts"><h2>Контакты</h2>
+<p class="l">Вопросы, баги, идеи — пишите разработчику.</p>
+<div class="cg">
+<a class="cc" href="mailto:brandmauer@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Почта</span><b>brandmauer@gmail.com</b></a>
+<a class="cc" href="https://github.com/brandmauer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>GitHub</span><b>github.com/brandmauer</b></a>
+<a class="cc" href="https://t.me/abplayerbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg><span>Telegram-бот поддержки</span><b>t.me/abplayerbot</b></a></div></section>
+
+<footer>ABPlayer · плеер для аудиокниг на Android · Скачиваний: <span id="dlcount">81</span></footer>
+
+<audio id="bgm" src="audio/ambient.mp3" loop preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* screens + hotspots: [x%, y%, title, text] */
+const SC={
+time:['Точки A ↔ B',[[27,57.8,'Точка A','Начало фрагмента: время, с которого начинается повтор.'],[73,57.8,'Точка B','Конец фрагмента: дойдя до этой отметки, плеер возвращается к A.'],[27,68,'Установить A','Ставит точку A на текущую позицию трека.'],[73,68,'Установить B','Ставит точку B на текущую позицию трека.'],[50,74.4,'Очистить','Убирает отметки A и B.'],[86,81.7,'Увеличить A ↔ B','Растягивает ползунок на выбранный отрезок — перемотка внутри абзаца становится точной.'],[86,89,'Зациклить A ↔ B','Плеер повторяет фрагмент, возвращаясь к A.']]],
+main:['Главный экран плеера',[[33,56,'Таймер сна','Тап запускает или продлевает, долгое нажатие открывает настройки.'],[72,56,'Точка A','Начало фрагмента. Для длинных треков плеер ставит её сам, когда вы нажали Play.'],[88,56,'Точка B','Конец фрагмента: нажали — и отрывок готов к повтору.'],[58,72,'Закладка','Запоминает позицию в треке; повторное нажатие возвращает к ней.'],[73.5,72,'A ↔ B','Открывает точки повтора и ползунок фрагмента.'],[50,82,'Play / Пауза','Рядом — перемотка на шаг назад и вперёд и переход между треками.'],[50,89,'Ползунок фрагмента','Точная перемотка внутри отрезка A–B.']]],
+sleep:['Таймер сна',[[30,46,'До конца трека','Книга остановится на границе главы, даже если включён повтор.'],[30,76,'Своё время','Любой интервал до 1440 минут.'],[75,82,'Шаг добавления','На сколько продлевается таймер каждым тапом.'],[44,89,'Отключить таймер','Мгновенно выключает отсчёт.']]],
+sound:['Звук и громкость',[[89,20,'Эквалайзер','Десять полос от 31 Гц до 16 кГц.'],[52,25,'Пресеты','«Плоский», «Бас», «Рок» и ваши собственные.'],[50,42,'Полосы','Двигайте точки — речь станет разборчивее.'],[57,66,'Предусиление','Общий уровень сигнала перед эквалайзером.'],[50,77,'Скорость','В полутонах, от −12 до +12.'],[50,87,'Тон','Отдельная настройка высоты голоса.']]],
+power:['Энергосбережение',[[33,41,'Профили','От «Максимального энергосбережения» до «Качества» и ручной режим.'],[90,78,'По заряду батареи','Включает «Энергосбережение», когда заряд ниже порога.'],[90,88,'По системному режиму','Профиль включается вместе с экономией заряда в Android.']]],
+play:['Библиотека: плейлист «Аудиокниги»',[[22,9,'Плейлист','Число треков и общая длительность — сразу под названием.'],[69,11,'Добавить','Файлы, папку или радиопоток.'],[40,17,'Трек','Тап — воспроизвести, долгое нажатие — выбрать несколько.'],[81,18,'Избранное','Сердце добавляет трек в «Избранное».']]],
+radio:['Радио',[[69,11,'Добавить станцию','Ссылка, m3u, m3u8 или HLS.'],[80,11,'Поиск','Быстрый поиск по списку.'],[28,18,'Радиопоток','Название композиции из эфира бежит под именем станции.'],[81,18,'Избранное','Любимые станции — под рукой.']]],
+fav:['Избранное',[[28,8,'Избранное','Треки со всех плейлистов в одном месте.'],[47,17,'Текущий трек','Выделен акцентным цветом.'],[81,17,'Сердце','Нажмите ещё раз, чтобы убрать трек из избранного.']]],
+settings:['Плейлисты и настройки',[[92,19,'Новый плейлист','Добавьте файлы, папку или радиопоток.'],[86,62,'Восстанавливать позицию','Продолжение с того же места после запуска.'],[76,74,'Добавлять к таймеру','Шаг продления таймера сна.'],[25,80,'Звук и громкость','Эквалайзер, скорость, тон.'],[86,87,'Обложки альбомов','Обложки берутся из тегов файлов.']]],
+theme:['Светлая тема и акцентный цвет',[[50,28,'Обложка','Берётся из тегов файла.'],[42,73.5,'Акцентный цвет','Любой цвет интерфейса — тёмная, светлая или системная тема.'],[50,83,'Управление','Пауза, следующий трек и перемотка на шаг.']]],
+help:['Встроенная помощь',[[30,23,'Помощь','Основные функции — прямо в приложении.'],[30,58,'Избранное и закладки','Как сохранить позицию и вернуться к ней.'],[30,85,'A–B и увеличение','Как повторять и растягивать фрагмент.']]],
+about:['О приложении',[[50,58,'ABPlayer','Название, версия и разработчик.'],[88,76,'Версия','1.0.2']]]};
+const PD={
+play:'Плейлист «Аудиокниги»: число треков и общая длительность, список файлов с обложками. Тап — воспроизвести, долгое нажатие — выбрать несколько.',
+radio:'Радиостанции по ссылке, m3u, m3u8 или HLS. Название композиции из эфира бежит строкой под именем станции.',
+fav:'Избранное: треки из всех плейлистов в одном списке. Текущий трек выделен акцентным цветом.',
+settings:'Плейлисты и настройки: новый плейлист, восстановление позиции, шаг таймера сна, звук и обложки альбомов.',
+theme:'Светлая тема и акцентный цвет: интерфейс перекрашивается в любой цвет, а управление воспроизведением остаётся под рукой.',
+help:'Встроенная помощь: основные функции — закладки, избранное, повтор A–B и увеличение фрагмента — коротко и прямо в приложении.',
+about:'О приложении: название, версия и информация о разработчике.'};
+function phone(el,keys){el.innerHTML=`<div class="scr">${keys.map((k,i)=>`<img src="img/sc.${k}.jpg" alt="${SC[k][0]}" data-k="${k}" ${i?'loading="lazy"':''} class="${i?'':'on'}">`).join('')}</div>`+keys.map((k,i)=>`<div class="hl ${i?'':'on'}" data-k="${k}">${SC[k][1].map(h=>`<button type="button" class="hs" style="left:${h[0]}%;top:${h[1]}%" data-h="${h[2]}" data-t="${h[3]}" aria-label="${h[2]}: ${h[3]}"></button>`).join('')}</div>`).join('')}
+function show(el,k){el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k==k))}
+phone($('#hp'),['main']);phone($('#sp'),['sleep','time','sound','power']);
+$('#gs').innerHTML=[['play','Библиотека'],['radio','Радио'],['fav','Избранное'],['settings','Плейлисты и настройки'],['theme','Светлая тема'],['help','Помощь'],['about','О приложении']].map(a=>`<figure><div class="phone" data-g="${a[0]}"></div><figcaption>${a[1]}</figcaption></figure>`).join('');
+$$('[data-g]').forEach(e=>phone(e,[e.dataset.g]));
+/* tooltips */
+const tip=$('#tip'),hov=matchMedia('(hover:none)').matches;let cur=null;
+function showTip(b){cur=b;tip.innerHTML=`<b>${b.dataset.h}</b>${b.dataset.t}`;tip.classList.add('on');const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';let y=r.top-h-12;if(y<8)y=r.bottom+12;tip.style.top=y+'px'}
+function hideTip(){cur=null;tip.classList.remove('on')}
+document.addEventListener('pointerover',e=>{const b=e.target.closest('.hs');if(b&&e.pointerType=='mouse')showTip(b)});
+document.addEventListener('pointerout',e=>{if(e.target.closest('.hs')&&e.pointerType=='mouse')hideTip()});
+document.addEventListener('focusin',e=>{const b=e.target.closest('.hs');b?showTip(b):hideTip()});
+document.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b){if(hov&&e.target.closest('#gs .phone'))return;return hideTip()}(hov&&cur===b)?hideTip():showTip(b)});
+function pageTip(k,x,y,mid){cur=null;tip.innerHTML=`<b>${SC[k][0]}</b>${PD[k]}`;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l,t;if(mid){l=x-w/2;t=y-h-22;if(t<8)t=y+22}else{l=x+16;t=y+18;if(l+w>innerWidth-8)l=x-w-16;if(t+h>innerHeight-8)t=y-h-14}tip.style.left=Math.max(8,Math.min(innerWidth-w-8,l))+'px';tip.style.top=Math.max(8,t)+'px'}
+const gsE=$('#gs');
+gsE.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.target.closest('.hs'))return;const p=e.target.closest('.phone');p?pageTip(p.dataset.g,e.clientX,e.clientY):hideTip()});
+gsE.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')hideTip()});
+gsE.addEventListener('click',e=>{if(!hov||e.target.closest('.hs'))return;const p=e.target.closest('.phone');if(p)pageTip(p.dataset.g,e.clientX,e.clientY,true)});
+addEventListener('scroll',hideTip,{passive:true});
+/* story */
+const sp=$('#sp'),SK={a:'sleep',b:'time',c:'sound',d:'power'};
+function setStep(k){show(sp,SK[k]);$$('.step').forEach(e=>e.classList.toggle('on',e.dataset.s==k))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.step').forEach(e=>io.observe(e));
+/* manifesto words */
+const mp=$('#man p');mp.innerHTML=[...mp.childNodes].map(n=>n.nodeType==3?n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span>${w}</span>`:w).join(''):`<b style="font-weight:inherit">${n.textContent.split(' ').map(w=>`<span class="g">${w}</span>`).join(' ')}</b>`).join('');
+const words=$$('#man span');
+/* waveform */
+const wf=$('#wf'),N=110,A=.36,B=.64,H=[];
+for(let i=0;i<N;i++){const h=18+60*Math.abs(Math.sin(i*.37)*Math.cos(i*.11))+20*Math.abs(Math.sin(i*1.7));const b=document.createElement('i');b.style.height=Math.min(100,h)+'%';wf.insertBefore(b,$('#mA'));H.push(b);if(i/N>=A&&i/N<B)b.className='in'}
+$('#mA').style.left=A*100+'%';$('#mB').style.left=B*100+'%';
+let t0=performance.now(),loops=0,last=0;
+function wave(now){const T=6500,ph=((now-t0)%T)/T;if(ph<last){loops++;$('#n').textContent=loops}last=ph;$('#ph2').style.left=(A+(B-A)*ph)*100+'%';requestAnimationFrame(wave)}
+requestAnimationFrame(wave);
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.n,s=performance.now();(function f(t){const p=Math.min(1,(t-s)/1600);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.6});
+$$('[data-n]').forEach(e=>cio.observe(e));
+/* scroll: parallax, progress, words */
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tick=0;
+function onScroll(){const vh=innerHeight;$('#bar').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-vh)})`;
+if(!rm)$$('[data-p]').forEach(e=>{const r=e.parentElement.getBoundingClientRect();e.style.translate=`0 ${(r.top+r.height/2-vh/2)*+e.dataset.p}px`});
+const r=$('#man').getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.8-r.top)/(r.height+vh*.2)));
+words.forEach((w,i)=>w.classList.toggle('l',i/words.length<p*1.05))}
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;onScroll()})},{passive:true});onScroll();
+/* cursor glow */
+if(matchMedia('(pointer:fine)').matches&&!rm)addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+/* pulses: hero/story — one dot at a time per screen; gallery — random dot on a random screenshot, never two at once on one screen */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const vis=h=>{const r=h.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+const fire=x=>{if(x.classList.contains('pu'))return;x.classList.add('pu');setTimeout(()=>x.classList.remove('pu'),2900)};
+let lastG=null;
+setInterval(()=>{
+$$('.hl.on').forEach(h=>{if(h.closest('#gs')||!vis(h))return;const hs=[...h.querySelectorAll('.hs')];if(!hs.length)return;h._i=((h._i==null?-1:h._i)+1)%hs.length;fire(hs[h._i])});
+let g=$$('#gs .hl').filter(h=>vis(h)&&!h.querySelector('.hs.pu'));if(g.length>1&&lastG)g=g.filter(h=>h!==lastG);
+if(g.length){const h=g[Math.random()*g.length|0],hs=[...h.querySelectorAll('.hs')];lastG=h;if(hs.length)fire(hs[Math.random()*hs.length|0])}
+},1000)}
+/* ambient music: starts silent, rises very slowly */
+(function(){const au=$('#bgm'),sb=$('#snd'),TARGET=.1,RAMP=60000,TICK=400;let muted=false,prog=0,f=0,g=null,ok=false;
+try{muted=localStorage.getItem('abp-mute')=='1'}catch(e){}
+au.volume=.5;if(au.volume!==.5){try{const c=new(window.AudioContext||window.webkitAudioContext)();g=c.createGain();g.gain.value=0;c.createMediaElementSource(au).connect(g);g.connect(c.destination);g.ctx=c}catch(e){}}
+const setV=v=>{if(g)g.gain.value=v;else au.volume=Math.max(0,Math.min(1,v))};setV(0);
+function ui(){sb.classList.toggle('mut',muted);sb.setAttribute('aria-pressed',muted);sb.setAttribute('aria-label',muted?'Включить музыку':'Выключить музыку')}
+function start(){if(muted||!au.paused)return;if(g&&g.ctx.state=='suspended')g.ctx.resume();au.play().then(()=>{ok=true}).catch(()=>{})}
+setInterval(()=>{if(muted||au.paused)return;prog=Math.min(RAMP,prog+TICK);f=Math.min(1,f+TICK/2500);const p=prog/RAMP;setV(TARGET*p*p*f)},TICK);
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,start,{passive:true}));
+sb.addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('abp-mute',muted?'1':'0')}catch(x){}if(muted){au.pause();f=0}else start();ui()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(ok)start()});
+ui();start()})();
+</script>
+<script>
+/* Счётчик скачиваний APK: берём download_count из релизов GitHub (воркер не нужен) */
+(()=>{
+const START=81;     /* число, с которого начинаем */
+const BASELINE=0;   /* сколько скачиваний GitHub уже насчитал на момент запуска счётчика */
+const API='https://api.github.com/repos/brandmauer/brandmauer.github.io/releases?per_page=100';
+const out=document.getElementById('dlcount');
+if(!out)return;
+const show=n=>{out.textContent=(START+Math.max(0,n-BASELINE)).toLocaleString('ru-RU')};
+const total=rels=>rels.reduce((t,r)=>t+(r.assets||[]).filter(a=>a.name==='abplayer.apk').reduce((x,a)=>x+a.download_count,0),0);
+try{const c=JSON.parse(localStorage.getItem('dlc')||'null');
+  if(c&&Date.now()-c.t<6e5){show(c.n);return}}catch(e){}
+fetch(API).then(r=>r.json()).then(d=>{
+  const n=total(d);show(n);
+  try{localStorage.setItem('dlc',JSON.stringify({t:Date.now(),n}))}catch(e){}
+}).catch(()=>{});
+})();
+</script>
+</body></html>
