@@ -164,11 +164,16 @@ footer a{color:var(--dim)}
 @media(max-width:480px){.hb{flex-direction:column;width:100%}.hb .btn,.hb .btn.o{width:100%;max-width:330px}.nr .btn,.nr .btn.o{height:38px;width:auto;min-width:0;padding:0 14px;font-size:13px}}
 @media(min-width:861px){.hero .hb .btn,.hero .hb .btn.o{width:262px}}
 .way .btn,.way .btn.o{box-sizing:border-box;height:54px;padding:0 24px;font-size:15px}
-</style></head><body>
+</style><style>
+nav b.bm{display:flex;font:600 28px 'Cormorant Garamond',serif;letter-spacing:.01em;text-transform:none}
+@media(max-width:600px){nav .nsec{display:none!important}}
+@media(max-width:340px){nav{padding-left:2vw;padding-right:2vw}.nr{gap:4px}.nr .btn,.nr .btn.o{padding:0 9px}}
+</style>
+</head><body>
 <div id="bar"></div><div id="glow"></div><div id="tip" role="tooltip"></div>
-<nav><b>ABPlayer</b><div class="nr">
+<nav><b class="bm"><a href="https://brandmauer.github.io/" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1"><span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="22" height="22" style="position:relative;top:5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg>Brandmauer</span><span style="margin:1px 0 0 28px;font:600 19px/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;opacity:.8">Все проекты</span></a></b><div class="nr">
 <button id="snd" class="sb" type="button" aria-label="Выключить музыку" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
-<a class="btn o" href="#support">Поддержать<span class="x2"> разработчика</span></a><a class="btn" href="#dl">Скачать</a></div></nav>
+<a class="btn o nsec" href="#support">Поддержать<span class="x2"> разработчика</span></a><a class="btn" href="#dl">Скачать</a></div></nav>
 
 <header class="hero">
 <div>
@@ -263,7 +268,7 @@ footer a{color:var(--dim)}
 <a class="cc" href="https://github.com/brandmauer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>GitHub</span><b>github.com/brandmauer</b></a>
 <a class="cc" href="https://t.me/abplayerbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg><span>Telegram-бот поддержки</span><b>t.me/abplayerbot</b></a></div></section>
 
-<footer>ABPlayer · плеер для аудиокниг на Android · Скачиваний: <span id="dlcount">81</span></footer>
+<footer>ABPlayer · плеер для аудиокниг на Android · Просмотров: <span id="viewcount">0</span> · Скачиваний: <span id="dlcount">81</span></footer>
 
 <audio id="bgm" src="audio/ambient.mp3" loop preload="auto"></audio>
 <script>
@@ -375,6 +380,16 @@ fetch(API).then(r=>r.json()).then(d=>{
   const n=total(d);show(n);
   try{localStorage.setItem('dlc',JSON.stringify({t:Date.now(),n}))}catch(e){}
 }).catch(()=>{});
+})();
+</script>
+<script>
+/* Счётчик просмотров: Abacus (без регистрации) */
+(()=>{
+const out=document.getElementById('viewcount');
+const show=n=>{out.textContent=Number(n).toLocaleString('ru-RU')};
+try{const c=localStorage.getItem('abv-abplayer');if(c)show(c)}catch(e){}
+fetch('https://abacus.jasoncameron.dev/hit/brandmauer.github.io/abplayer',{cache:'no-store'})
+.then(r=>r.ok?r.json():Promise.reject()).then(d=>{show(d.value);try{localStorage.setItem('abv-abplayer',d.value)}catch(e){}}).catch(()=>{});
 })();
 </script>
 </body></html>
